@@ -3,11 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Run it by hand for fresh seat counts from GSU's class search.
   workflow_dispatch:
-  # Registration season (October–January): fresh seat counts from GSU's class search every
-  # 30 minutes. :07 and :37 stay clear of the top of the hour, when GitHub delays scheduled runs.
-  schedule:
-    - cron: '7,37 * * 1,10-12 *'
 
 permissions:
   contents: read

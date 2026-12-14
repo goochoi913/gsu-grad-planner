@@ -3,7 +3,7 @@
 A degree planner for Eunbee's B.S. in Computer Science at Georgia State University: the academic
 timeline with every past grade, a Degree Works–style audit, GPA projections with Repeat to
 Replace, and the **Spring 2027 class schedule** — every section with its professor, days, times,
-room and seats (refreshed from GSU every 30 minutes), each professor's RateMyProfessors rating
+room and seats (from GSU's class search), each professor's RateMyProfessors rating
 one tap away, a section picker that shows each option on her week before she saves it, and a
 weekly and daily calendar of the sections she picks.
 
@@ -84,23 +84,20 @@ For a new term's schedule, drop its CSVs in `data/sources/`, update `TERM` and `
 ### Live seat counts
 
 GSU's class search is public (no login, no key, nothing to pay), but a browser can't read it from
-another site — it sends no CORS headers — so a server has to. That server is the deploy job: from
-October through January it runs every 30 minutes (`7,37 * * 1,10-12 *`, clear of the top of the
-hour when GitHub delays scheduled runs), reads the class search with
-`node scripts/build-schedule.mjs --live`, and publishes the schedule as `live/spring2027.json` next to
-the app. The app loads that file when it opens, when it comes back to the foreground, every five
-minutes while open, and whenever a class's sections open, and swaps it in when it's newer
-(`src/lib/live-schedule.ts`). Each section shows how fresh its seat count is ("updated 12 min ago").
+another site — it sends no CORS headers — so a server has to. That server is the deploy job: each
+time it runs, it reads the class search with `node scripts/build-schedule.mjs --live` and publishes
+the schedule as `live/spring2027.json` next to the app. The app loads that file when it opens, when
+it comes back to the foreground, every five minutes while open, and whenever a class's sections
+open, and swaps it in when it's newer (`src/lib/live-schedule.ts`). The app says how old the seat
+counts are ("updated 12 min ago", or the date once they're more than a day old).
 
 The app's own files don't change between refreshes, so the installed PWA never has to update for
 new seat counts, and the service worker never caches the file. If GSU's site is down, the app keeps
-the committed schedule. GitHub pauses scheduled jobs in a public repository after 60 days without a
-commit; re-enable it from the Actions tab if that happens (GitHub sends an email first).
+the committed schedule.
 
-GitHub runs scheduled jobs on a best-effort basis: they can start late, be skipped, or not start at
-all for a newly added schedule. To refresh the seats by hand, open **Actions → Deploy to GitHub
-Pages → Run workflow** (or `gh workflow run deploy.yml`); the new numbers are live about two minutes
-later.
+Nothing refreshes the seats on a timer. (One ran every 30 minutes from October to December 2026, for
+Spring 2027 registration.) To refresh them, open **Actions → Deploy to GitHub Pages → Run workflow**
+(or `gh workflow run deploy.yml`); the new numbers are live about two minutes later.
 
 ## Firebase
 
@@ -142,8 +139,8 @@ npm run build          # type-check and build to dist/
 ## Deploying
 
 `.github/workflows/deploy.yml` runs the logic tests, fetches live seat counts, builds, and publishes
-to GitHub Pages on every push to `main` and every 30 minutes in registration season (Settings →
-Pages → Source: **GitHub Actions**). The site is a PWA: a service worker caches the app so it opens
+to GitHub Pages on every push to `main`, and whenever it's run by hand (Settings → Pages → Source:
+**GitHub Actions**). The site is a PWA: a service worker caches the app so it opens
 fast and updates itself on the next visit after a code change.
 
 ## Project layout
@@ -155,7 +152,7 @@ src/
     planner.ts     terms, record, GPA engine, Degree Works audit, projections, paths, plan normalization
     plan-ops.ts    planning rules the views apply: adding/moving courses, the cap, wording
     schedule.ts    sections, chosen sections, calendar events, clashes and breaks, professors
-    live-schedule.ts  loads the 30-minute seat-count refresh
+    live-schedule.ts  loads the seat counts the deploy job published
     relevance.ts   which courses she still needs
     plans.ts       the plan list: ids, names, order
     store.ts       app state and Firebase sync

@@ -21,8 +21,8 @@
  * Left out: Honors sections (Honors College students only) and sections GSU lists with no seats
  * at all (capacity 0 — not open for registration). Both are listed in the report.
  *
- * `--live` is what keeps seat counts fresh: the deploy job runs it every 30 minutes in registration
- * season and publishes the result next to the app, which loads it at runtime (src/lib/live-schedule.ts).
+ * `--live` is what keeps seat counts fresh: the deploy job runs it on every push or manual run and
+ * publishes the result next to the app, which loads it at runtime (src/lib/live-schedule.ts).
  * It never touches src/data/, so the app's own files — and the installed PWA — stay unchanged.
  */
 import fs from 'node:fs'

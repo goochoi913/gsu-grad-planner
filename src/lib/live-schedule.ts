@@ -2,7 +2,7 @@
  * Fresh seat counts without an app update.
  *
  * GSU's class search can't be read from a browser (it sends no CORS headers), so the deploy
- * job (.github/workflows/deploy.yml) reads it every 30 minutes during registration season and
+ * job (.github/workflows/deploy.yml) reads it each time it runs (on a push, or by hand) and
  * publishes the whole schedule as live/<term>.json next to the app. The app loads that file when
  * it opens, when it comes back to the foreground, every few minutes while it's open, and when a
  * course's sections are opened — and swaps it in if it's newer than what it has. The service

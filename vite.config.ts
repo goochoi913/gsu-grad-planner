@@ -36,7 +36,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
-        // Seat counts refreshed every 30 minutes — always fetched, never cached (src/lib/live-schedule.ts).
+        // Seat counts the deploy job published — always fetched, never cached (src/lib/live-schedule.ts).
         globIgnores: ['live/**'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,

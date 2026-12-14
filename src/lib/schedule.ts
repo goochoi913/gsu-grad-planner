@@ -4,7 +4,7 @@
  * meeting blocks, calendar events, time conflicts and gaps, the CRN list for registration.
  *
  * The bundled schedule is the starting copy. src/lib/live-schedule.ts swaps in the copy the
- * deploy job refreshes from GSU every 30 minutes (fresh seat counts); useScheduleVersion()
+ * deploy job fetched from GSU when it last ran (fresher seat counts); useScheduleVersion()
  * re-renders whatever reads it.
  */
 import { useSyncExternalStore } from 'react'
